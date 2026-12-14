@@ -36,6 +36,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 @SpringBootTest(
     classes = OpenEcosystemApiApplication.class,
+    properties =
+        "spring.datasource.url=jdbc:h2:mem:ocr_job_http;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class OcrJobControllerTest {
 

@@ -18,7 +18,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-@SpringBootTest(classes = OpenEcosystemApiApplication.class)
+@SpringBootTest(
+    classes = OpenEcosystemApiApplication.class,
+    properties =
+        "spring.datasource.url=jdbc:h2:mem:invoice_extraction_repository;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1")
 class JdbcInvoiceExtractionRepositoryTest {
 
   private static final Instant NOW = Instant.parse("2026-07-11T12:00:00Z");

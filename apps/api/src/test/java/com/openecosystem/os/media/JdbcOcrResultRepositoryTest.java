@@ -12,7 +12,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-@SpringBootTest(classes = OpenEcosystemApiApplication.class)
+@SpringBootTest(
+    classes = OpenEcosystemApiApplication.class,
+    properties =
+        "spring.datasource.url=jdbc:h2:mem:ocr_result_repository;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1")
 class JdbcOcrResultRepositoryTest {
 
   private static final Instant NOW = Instant.parse("2026-07-10T10:00:00Z");
