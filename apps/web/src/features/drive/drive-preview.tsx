@@ -6,10 +6,7 @@ import { DriveActionDialog } from "./drive-action-dialog";
 import { DrivePdfPreview } from "./drive-pdf-preview";
 
 type Preview =
-  | { url: string }
-  | { pdf: Blob }
-  | { text: string }
-  | { error: string };
+  { url: string } | { pdf: Blob } | { text: string } | { error: string };
 
 export function DrivePreview({
   file,

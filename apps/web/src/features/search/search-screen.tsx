@@ -21,11 +21,7 @@ import type { SearchResult, SearchResponse } from "@/lib/search-api";
 import { fetchSearchResults } from "@/lib/search-api";
 
 export type SearchScreenState =
-  | "normal"
-  | "loading"
-  | "empty"
-  | "error"
-  | "permission-denied";
+  "normal" | "loading" | "empty" | "error" | "permission-denied";
 
 type SearchScreenProps = {
   initialQuery?: string;

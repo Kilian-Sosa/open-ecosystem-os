@@ -1,11 +1,7 @@
 import type { DriveFile } from "@/lib/drive-api";
 
 export type DriveState =
-  | "normal"
-  | "loading"
-  | "empty"
-  | "error"
-  | "permission-denied";
+  "normal" | "loading" | "empty" | "error" | "permission-denied";
 
 export const driveMockFiles: DriveFile[] = [
   {

@@ -1,12 +1,7 @@
 import { API_BASE_URL, workspaceHeaders } from "@/lib/api";
 
 export type JsonValue =
-  | string
-  | number
-  | boolean
-  | null
-  | JsonValue[]
-  | { [key: string]: JsonValue };
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 
 export type JsonObject = { [key: string]: JsonValue };
 
@@ -21,8 +16,7 @@ export type WorkflowActionType =
   | "request_search_indexing";
 
 export type WorkflowTrigger =
-  | { type: "manual" }
-  | { type: "event"; eventType: "OcrCompleted" };
+  { type: "manual" } | { type: "event"; eventType: "OcrCompleted" };
 
 export type WorkflowAction =
   | {

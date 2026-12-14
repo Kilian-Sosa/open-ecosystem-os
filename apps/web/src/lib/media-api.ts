@@ -16,12 +16,7 @@ export class OcrApiError extends Error {
 export type OcrLifecycleState = "active" | "complete" | "partial";
 export type OcrLifecycleOutcome = "in_progress" | "completed" | "failed";
 export type OcrLifecyclePhase =
-  | "upload"
-  | "ocr"
-  | "workflow"
-  | "notification"
-  | "search"
-  | "audit";
+  "upload" | "ocr" | "workflow" | "notification" | "search" | "audit";
 export type OcrLifecycleKind =
   | "event"
   | "job"

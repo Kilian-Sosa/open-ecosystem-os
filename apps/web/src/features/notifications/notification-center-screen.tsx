@@ -18,11 +18,7 @@ import type { NotificationRecord } from "@/lib/notifications-api";
 import { fetchNotifications } from "@/lib/notifications-api";
 
 export type NotificationCenterState =
-  | "normal"
-  | "loading"
-  | "empty"
-  | "error"
-  | "permission-denied";
+  "normal" | "loading" | "empty" | "error" | "permission-denied";
 
 type NotificationCenterScreenProps = {
   correlationId?: string;

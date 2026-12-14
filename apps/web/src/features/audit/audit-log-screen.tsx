@@ -18,11 +18,7 @@ import type { AuditRecord } from "@/lib/audit-api";
 import { fetchAuditRecords } from "@/lib/audit-api";
 
 export type AuditLogState =
-  | "normal"
-  | "loading"
-  | "empty"
-  | "error"
-  | "permission-denied";
+  "normal" | "loading" | "empty" | "error" | "permission-denied";
 
 type AuditLogScreenProps = {
   correlationId?: string;
