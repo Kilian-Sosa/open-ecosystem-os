@@ -8,7 +8,7 @@ RUN mvn -B -f pdf-helper/pom.xml -DskipTests package \
 
 FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
-RUN apk upgrade --no-cache openssl libssl3 libcrypto3 libexpat \
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client openssl libssl3 libcrypto3 libexpat \
     && apk add --no-cache tesseract-ocr tesseract-ocr-data-eng \
     && addgroup -S -g 10001 openecosystem \
     && adduser -S -D -H -u 10001 -G openecosystem openecosystem

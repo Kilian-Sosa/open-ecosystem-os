@@ -20,6 +20,8 @@ import org.springframework.core.env.Environment;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 @SpringBootTest(
+    properties =
+        "spring.datasource.url=jdbc:h2:mem:openecosystem_worker_ocr;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
     classes = {
       OpenEcosystemWorkerApplication.class,
       TestTesseractVersionConfiguration.class,

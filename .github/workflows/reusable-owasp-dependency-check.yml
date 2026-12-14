@@ -3,6 +3,9 @@ name: Reusable OWASP Dependency Check
 on:
   workflow_call:
     inputs:
+      data-ready:
+        required: true
+        type: boolean
       job-name:
         required: false
         type: string
@@ -31,6 +34,12 @@ jobs:
     env:
       DEPENDENCY_CHECK_DATA_PATH: ~/.m2/repository/org/owasp/dependency-check-data
     steps:
+      - name: Require prepared Dependency-Check data
+        if: ${{ !inputs.data-ready }}
+        run: |
+          echo "::error::Dependency-Check data could not be prepared. See the data job."
+          exit 1
+
       - name: Checkout
         uses: actions/checkout@v6
 
@@ -53,6 +62,15 @@ jobs:
           restore-keys: |
             dependency-check-data-${{ runner.os }}-${{ hashFiles('apps/api/pom.xml', 'apps/worker/pom.xml') }}-
             dependency-check-data-${{ runner.os }}-
+
+      - name: Prepare Maven distribution
+        working-directory: ${{ inputs.working-directory }}
+        run: |
+          for attempt in 1 2 3; do
+            if ./mvnw -B -version; then exit 0; fi
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+            sleep "$((attempt * 5))"
+          done
 
       - name: Dependency-Check
         working-directory: ${{ inputs.working-directory }}

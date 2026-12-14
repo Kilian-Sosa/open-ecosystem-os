@@ -21,7 +21,6 @@ permissions:
 jobs:
   dependency-check-data:
     name: OWASP Dependency-Check data
-    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_nvd) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -50,14 +49,39 @@ jobs:
             dependency-check-data-${{ runner.os }}-${{ hashFiles('apps/api/pom.xml', 'apps/worker/pom.xml') }}-
             dependency-check-data-${{ runner.os }}-
 
+      - name: Check whether Dependency-Check data needs updating
+        id: database
+        env:
+          FORCE_REFRESH: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_nvd) }}
+        run: |
+          set -euo pipefail
+          data_dir="$HOME/.m2/repository/org/owasp/dependency-check-data"
+          if [[ "$FORCE_REFRESH" == true ]] || [[ ! -d "$data_dir" ]] || ! find "$data_dir" -name odc.mv.db -type f -size +0c -print -quit | grep -q .; then
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare Maven distribution
+        if: steps.database.outputs.refresh == 'true'
+        working-directory: apps/api
+        run: |
+          for attempt in 1 2 3; do
+            if ./mvnw -B -version; then exit 0; fi
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+            sleep "$((attempt * 5))"
+          done
+
       - name: Update Dependency-Check data
+        if: steps.database.outputs.refresh == 'true'
         working-directory: apps/api
         env:
-          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-        run: ./mvnw -B -DskipTests -P security-scan org.owasp:dependency-check-maven:update-only
+          # Do not expose the trusted NVD key in any PR run.
+          NVD_API_KEY: ${{ github.event_name != 'pull_request' && secrets.NVD_API_KEY || '' }}
+        run: |
+          ./mvnw -B -DskipTests -P security-scan org.owasp:dependency-check-maven:update-only
+          find "$HOME/.m2/repository/org/owasp/dependency-check-data" -name odc.mv.db -type f -size +0c -print -quit | grep -q .
 
       - name: Save Dependency-Check data
-        if: success()
+        if: steps.database.outputs.refresh == 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ env.DEPENDENCY_CHECK_DATA_PATH }}
@@ -65,12 +89,13 @@ jobs:
 
   dependency-check-api:
     name: OWASP Dependency-Check API
-    if: ${{ !cancelled() && (needs.dependency-check-data.result == 'success' || (github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_nvd))) }}
+    if: ${{ !cancelled() }}
     needs: dependency-check-data
     permissions:
       contents: read
     uses: ./.github/workflows/reusable-owasp-dependency-check.yml
     with:
+      data-ready: ${{ needs.dependency-check-data.result == 'success' }}
       job-name: OWASP Dependency-Check API
       java-version: "25"
       working-directory: apps/api
@@ -78,12 +103,13 @@ jobs:
       report-path: apps/api/target/dependency-check-report.*
   dependency-check-worker:
     name: OWASP Dependency-Check Worker
-    if: ${{ !cancelled() && (needs.dependency-check-data.result == 'success' || (github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.refresh_nvd))) }}
+    if: ${{ !cancelled() }}
     needs: dependency-check-data
     permissions:
       contents: read
     uses: ./.github/workflows/reusable-owasp-dependency-check.yml
     with:
+      data-ready: ${{ needs.dependency-check-data.result == 'success' }}
       job-name: OWASP Dependency-Check Worker
       java-version: "25"
       working-directory: apps/worker
