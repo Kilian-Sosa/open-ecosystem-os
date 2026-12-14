@@ -6,11 +6,7 @@ import type {
 } from "@/lib/flows-api";
 
 export type FlowsState =
-  | "normal"
-  | "loading"
-  | "empty"
-  | "error"
-  | "permission-denied";
+  "normal" | "loading" | "empty" | "error" | "permission-denied";
 
 export function parseFlowsState(
   value: string | string[] | undefined,

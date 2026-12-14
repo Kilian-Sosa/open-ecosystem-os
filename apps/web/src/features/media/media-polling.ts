@@ -3,9 +3,7 @@ import { isActiveOcrJob, type OcrJobSummary } from "@/lib/media-api";
 export type PollingPhase = "discovery" | "active-job" | "awaiting-extraction";
 
 export type PollingExpiryReason =
-  | "discovery-expired"
-  | "active-job-expired"
-  | "awaiting-extraction-expired";
+  "discovery-expired" | "active-job-expired" | "awaiting-extraction-expired";
 
 export type PollingWindow = {
   phase: PollingPhase;
