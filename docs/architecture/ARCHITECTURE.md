@@ -143,6 +143,44 @@ MVP workloads:
 - meilisearch deployment/statefulset
 - ingress/gateway
 
+## Paired devices (post-MVP)
+
+[OpenEcosystemOS Remote](../product/ROADMAP.md#openecosystemos-remote) is
+the proposed first consumer of shared device services. These services belong
+in the platform so a file-sharing app can reuse a pairing without acquiring
+keyboard or pointer access. This is a future design direction.
+
+- **Platform** manages device identity, local discovery, pairing, encrypted
+  sessions, capability grants and revocation. Discovery only finds peers.
+  A familiar device name or shared network grants no access.
+- **Remote** displays the selected peer, connection state and available
+  controls. It maps gestures and buttons to specific actions.
+- **Host agent** checks each action against the paired identity, requesting
+  app and current grants before invoking a native OS operation. Keep the
+  command set explicit and exclude arbitrary shell execution.
+
+### Session lifecycle
+
+1. The host offers a short-lived, single-use QR invitation. The owner
+   confirms the peer and its requested capabilities on the host. Store the
+   resulting identity binding separately from revocable permissions.
+2. On reconnect, authenticate both peers and establish an encrypted local
+   channel. Negotiate supported capabilities and show only granted controls.
+   The initial design requires no public endpoint or cloud relay.
+3. Keep input, media, clipboard read/write and file send/receive grants
+   distinct. Transfer content directly between peers. Require receiver
+   acceptance for files and keep clipboard content, keystrokes and file
+   payloads out of logs.
+4. Show the active session on the host and provide a local stop control.
+   On disconnect, release held keys and buttons and discard pending input.
+   Revocation ends access immediately and prevents automatic reconnection
+   until the owner pairs the device again.
+
+Before implementation, specify the pairing protocol, credential storage,
+mobile platform limitations and interrupted-transfer behavior. Verify that
+a media-only controller cannot type or read the clipboard, and that switching
+targets never replays input on another computer.
+
 ## Extraction candidates
 
 Do not extract immediately. Future service candidates:
