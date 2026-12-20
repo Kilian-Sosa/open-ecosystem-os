@@ -48,6 +48,8 @@ catalog.
   features, marketplace, media apps, community and other later modules.
 - [OpenEcosystemOS Remote](#openecosystemos-remote) for controlling a paired
   computer and moving content between devices.
+- Independently opt-in, server-hosted local AI capability plugins (detailed
+  below).
 
 ### OpenEcosystemOS Remote
 
@@ -82,6 +84,62 @@ integrations within the permissions they grant.
 Evaluate automatic clipboard sync, screen viewing, full remote desktop and
 internet access separately. Each expands what a paired device can see or
 do and needs its own opt-in and design review.
+
+### Future initiative: self-hosted AI capability plugins
+
+**Scope: post-MVP only.** This initiative is **not part of MVP Core or MVP
+Complete**, and must not expand the existing Core OCR acceptance contract.
+The [runonweb.ai project](https://github.com/midudev/runonweb.ai) is
+inspiration for useful standalone capabilities, **not** a dependency, fork,
+browser-inference runtime, or implementation to copy. Build the OpenEcosystemOS
+plugins and their server-side integrations from scratch.
+
+**Product model**
+
+- Each capability is a separate plugin that each user can explicitly enable
+  or disable. A disabled plugin must not process that user's content.
+- Models and inference run on the self-hosted instance's server-side CPU/GPU,
+  not in the browser. The instance administrator controls which model weights,
+  runtimes and plugins are installed, updated, licensed and made available;
+  user opt-in does not automatically install arbitrary models.
+- Keep the existing Tesseract OCR path as the dependable baseline. Offer a
+  separately enabled neural/local-model OCR option with explicit engine
+  selection, provenance, comparative quality/latency testing and safe fallback
+  to Tesseract when the optional engine is unavailable.
+
+**Initial plugin candidates (subject to model and license evaluation)**
+
+1. **Scan:** neural OCR/document text recognition as an alternative to
+   Tesseract, reusing Drive/Media's authorized file and OCR result flows.
+2. **Remover:** local image background removal, producing a new user-controlled
+   file rather than silently overwriting the original.
+3. **Scribe:** local speech-to-text transcription for user-selected audio,
+   with reviewable output and explicit retention behavior.
+4. Evaluate other standalone capabilities (for example translation,
+   text-to-speech or image utilities) only after measuring demand, model
+   quality, hardware cost and maintenance burden.
+
+**Shared platform work before individual plugins**
+
+- Define a versioned plugin manifest, capability/API contract, per-user
+  enablement and scoped permissions; enforce source-file authorization and
+  explicit user initiation or consent.
+- Provide a shared server-side inference adapter/service with asynchronous
+  jobs, bounded CPU/GPU scheduling, quotas, cancellation, timeouts, retries,
+  sanitized status/events and operational metrics. Prefer isolated model
+  workers so optional Python/model dependencies do not burden the Core API.
+- Establish model download/version pinning, integrity and license checks,
+  admin resource controls, privacy-preserving temporary storage and cleanup.
+  No third-party inference or transmission of private content by default.
+- Integrate results with existing Drive/Media workflows, preserving source
+  provenance, review controls, access restrictions and audit-safe metadata.
+
+**Suggested sequence:** approve a focused SDD design and plugin/security
+contracts; deliver the shared inference foundation; pilot and benchmark neural
+OCR against Tesseract on representative documents; then add Remover and Scribe
+as independent plugins; expand the catalog only after operational validation.
+Model choices, CPU/GPU requirements, packaging and release order remain
+research/benchmark decisions, not commitments made by this roadmap entry.
 
 ---
 
