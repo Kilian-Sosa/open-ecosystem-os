@@ -46,6 +46,42 @@ catalog.
 - Open Ledger's personal/household finance tracker.
 - Rich visual workflow builder, integrations, AI assistant, developer/SDK
   features, marketplace, media apps, community and other later modules.
+- [OpenEcosystemOS Remote](#openecosystemos-remote) for controlling a paired
+  computer and moving content between devices.
+
+### OpenEcosystemOS Remote
+
+Remote is an optional post-MVP app. Its first use case is controlling a
+Windows computer from an Android phone on the same local network. Neither
+Remote nor the [shared device services](../architecture/ARCHITECTURE.md#paired-devices-post-mvp)
+are prerequisites for MVP Core or MVP Complete.
+
+**First release.** Install the Windows agent, pair the phone once using a QR
+code and confirm the requested permissions on the computer. On subsequent
+visits, select the computer by name without scanning another code. Keep the
+active target visible while controlling it.
+
+| Action                      | Expected behavior                                                                |
+| --------------------------- | -------------------------------------------------------------------------------- |
+| Use the phone as a touchpad | Move the pointer, click, drag and scroll.                                        |
+| Type on the computer        | Enter text and use shortcuts in the focused application.                         |
+| Copy and paste              | Send selected clipboard text in either direction on demand.                      |
+| Transfer files              | Send from either device, review the offer and accept or decline on the receiver. |
+| Control audio and playback  | Adjust volume, mute, play, pause and skip tracks.                                |
+
+For example, someone watching a film can pause it from the sofa, type a
+search and resume playback. Someone working at a desk can send a photo to
+the computer and copy a link back to the phone without repeating pairing.
+
+**Later releases.** Add tablet layouts, Wear OS shortcuts, iOS controllers
+and Linux/macOS agents. Offer presentation controls, application launch,
+system actions, audio output selection and application-specific layouts.
+Let users customize controls, compose macros and install community
+integrations within the permissions they grant.
+
+Evaluate automatic clipboard sync, screen viewing, full remote desktop and
+internet access separately. Each expands what a paired device can see or
+do and needs its own opt-in and design review.
 
 ---
 
